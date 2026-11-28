@@ -1,12 +1,14 @@
-#+title: clcc.lisp
 #+author: conao3
 
-[[https://github.com/conao3/clcc.lisp][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/clcc.lisp.png]]
-[[https://github.com/conao3/clcc.lisp/blob/master/LICENSE][https://img.shields.io/github/license/conao3/clcc.lisp.svg?style=flat-square]]
-[[https://github.com/conao3/clcc.lisp/releases][https://img.shields.io/github/tag/conao3/clcc.lisp.svg?style=flat-square]]
-[[https://github.com/conao3/clcc.lisp][https://img.shields.io/github/stars/conao3/clcc.lisp.svg?style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://conao3-support.slack.com/join/shared_invite/zt-2vlw3r83f-z5Jo6x3cthHKEpoHV5Czew][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="clcc.lisp: A simple C compiler in Common Lisp that makes LLVM IR" width="880"></p>
+
+#+html: <p align="center"><strong>A simple C compiler in Common Lisp that makes LLVM IR</strong></p>
+
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clcc.lisp" alt="License"></a> <a href="https://github.com/conao3/clcc.lisp/stargazers"><img src="https://img.shields.io/github/stars/conao3/clcc.lisp?style=flat" alt="GitHub stars"></a></p>
+
+#+html: <p align="center"><a href="#overview">Overview</a> | <a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+#+html: <h1>clcc.lisp</h1>
 
 * Overview
 
