@@ -1,8 +1,8 @@
 #+author: conao3
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="clcc.lisp: A simple C compiler in Common Lisp that makes LLVM IR" width="880"></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="clcc.lisp: Unfinished C to LLVM IR compiler in Common Lisp" width="880"></p>
 
-#+html: <p align="center"><strong>A simple C compiler in Common Lisp that makes LLVM IR</strong></p>
+#+html: <p align="center"><strong>Unfinished C to LLVM IR compiler in Common Lisp</strong></p>
 
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/clcc.lisp" alt="License"></a> <a href="https://github.com/conao3/clcc.lisp/stargazers"><img src="https://img.shields.io/github/stars/conao3/clcc.lisp?style=flat" alt="GitHub stars"></a></p>
 
