@@ -4,14 +4,12 @@
 |#
 
 (defsystem "lcc-test"
-  :defsystem-depends-on ("prove-asdf")
   :author "Naoya Yamashita"
-  :license "MIT"
-  :depends-on ("lcc"
-               "prove")
-  :components ((:module "tests"
-                :components
-                ((:test-file "lcc"))))
+  :license "GNU Affero General Public License v3"
   :description "Test system for lcc"
-
-  :perform (test-op (op c) (symbol-call :prove-asdf :run-test-system c)))
+  :depends-on ("lcc")
+  :components ((:module "tests"
+                :components ((:file "lcc"))))
+  :perform (test-op (op component)
+             (declare (ignore op component))
+             (uiop:symbol-call :lcc-test :run-tests)))

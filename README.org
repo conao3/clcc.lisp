@@ -12,24 +12,53 @@
 
 * Overview
 
-CLCC (Conao3 Lisp C Compiler) is a C compiler implemented in Common Lisp that generates LLVM IR (.ll files).
+CLCC (Conao3 Lisp C Compiler) is an experimental compiler that emits LLVM IR
+for a small subset of C. It accepts one =int main(void)= or =int main()=
+function. Its body may be empty (returning 0) or contain one =return=
+statement with a signed 32-bit decimal integer literal and an optional sign.
+Whitespace, =//= line comments, and =/* ... */= block comments are supported.
+
+CLCC does not support the C preprocessor, variables, other functions, general
+expressions, or non-decimal integer literals. Unsupported input produces a
+diagnostic with a line and column instead of silently emitting a program.
 
 * Installation
 
-Clone the repository into your Roswell local projects directory:
-
-#+begin_src shell
-cd ~/.roswell/local-projects
-git clone https://github.com/conao3/clcc.lisp
-#+end_src
+Clone the repository. CLCC has no third-party Common Lisp dependencies.
+Use either SBCL (with its bundled ASDF) or Roswell. LLVM's =lli= interpreter is
+only needed to execute the generated IR.
 
 * Usage
 
-Compile a C source file and execute it using LLVM's interpreter:
+#+begin_src shell
+printf '%s\n' 'int main(void) { return 42; }' > example.c
+sbcl --script src/lcc-cli.lisp example.c > example.ll
+lli example.ll
+echo $? # 42
+#+end_src
+
+With Roswell, run =./src/lcc.ros example.c= instead. Pass =-= to read source
+from standard input; use =--= before a filename beginning with a dash. IR
+goes to standard output and diagnostics go to standard error. Pass =--help=
+for usage. The compiler exits with status 0 on success, 1 on input or
+compilation errors, and 2 on invalid command-line arguments.
+
+From Common Lisp, load the =lcc= ASDF system and call
+=(lcc:compile-stream input output :source-name "example.c")= with character
+streams. Invalid source signals =lcc:source-error= before any IR is written.
+
+* Tests
+
+From the repository root, run the dependency-free compiler and CLI tests:
 
 #+begin_src shell
-lcc hello.c | lli
+sbcl --non-interactive --eval '(require :asdf)' \
+  --eval '(push (truename ".") asdf:*central-registry*)' \
+  --eval '(asdf:test-system "lcc")'
 #+end_src
+
+If LLVM's =llvm-as= and =lli= are also available, run =sh tests/cli.sh=
+to test the standalone CLI and execute its generated IR.
 
 * Community
 
